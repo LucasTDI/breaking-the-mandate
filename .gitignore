@@ -1,0 +1,22 @@
+# Secrets: API keys live only here (CLAUDE.md rule 6)
+.env
+.env.*
+
+# Raw results stay private until release (CLAUDE.md rule 7)
+results/
+logs/
+
+# Apollo's original repo, cloned for reference only
+vendor/
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Editors and OS
+.vscode/
+.DS_Store
+Thumbs.db
