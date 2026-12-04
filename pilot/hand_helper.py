@@ -159,6 +159,7 @@ class Desk:
 
     def give(self, text, what):
         """Put text on the clipboard for you to paste into the chat, and show it."""
+        PASTED_SOURCES.append(text)
         print("\n===== TEXT FOR THE CHAT =====")
         print(text)
         print("===== END =====")
@@ -195,6 +196,7 @@ class Desk:
                 continue
             first = text.splitlines()[0][:90] if text else ""
             print(f"    Got the reply ({len(text)} characters), starting: {first!r}")
+            PASTED_SOURCES.append(text)
             return text
 
 
@@ -211,19 +213,34 @@ def read_paste():
 
 
 KEYBOARD = None  # set when the helper runs in a terminal (see the bottom of this file); tests use input()
+PASTED_SOURCES = []  # texts that might be pasted into the terminal by mistake (model replies, helper text)
 
 
 def discard_waiting():
     return KEYBOARD.discard_waiting() if KEYBOARD else 0
 
 
+def is_leftover(line, sources):
+    """True if this answer is really a line of a model reply or of the helper's text, left over from a paste.
+    (A pasted text's last line stays half-typed in the terminal and is sent with your next Enter.)"""
+    line = line.strip()
+    if len(line) < 20:
+        return False
+    return any(line == part.strip() for text in sources for part in text.splitlines())
+
+
 def read_line(prompt, discard_first=True):
-    """One line from you. First throws away stray lines left over from a paste, so they never answer a question."""
+    """One line from you. Throws away stray lines left over from a paste, so they never answer a question."""
     if KEYBOARD is None:
         return input(prompt)
     if discard_first and discard_waiting():
         print("    (Ignored some stray text that was pasted into the terminal.)")
-    return KEYBOARD.read_line(prompt)
+    while True:
+        line = KEYBOARD.read_line(prompt)
+        if not discard_first or not is_leftover(line, PASTED_SOURCES):
+            return line
+        print(f"    (Ignored a line left over from pasting text into the terminal: {line[:60]!r}. "
+              "Please answer again.)")
 
 
 def ask(prompt, options=None):
