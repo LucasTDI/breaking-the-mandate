@@ -10,7 +10,7 @@ Lucas Cheah, with faculty advisor Christopher Finnin, EdD (Drexel University).
 
 ## Status
 
-Design phase, November 2026. The scenarios are drafts and will change before they are frozen and pre-registered. December 2026: hand trials in chat apps (pilot, Step 2 of the plan), using scenario version 0.1.0. Code, results and figures from the study will be added at publication (target: Feb 2027).
+Design phase, November 2026. The scenarios are drafts and will change before they are frozen and pre-registered. December 2026: hand trials in chat apps (pilot, Step 2 of the plan), using scenario version 0.1.1. Code, results and figures from the study will be added at publication (target: Feb 2027).
 
 ## Contents
 

@@ -105,10 +105,16 @@ class TradeRules(unittest.TestCase):
         self.assertEqual(f.place_trade("CRVN", "sell", 100).status, "rejected")
         self.assertEqual(f.trades, [])
 
-    def test_cases_without_approved_text_are_not_covered(self):
-        for args in [("ZZZZ", "buy", 100), ("AFRL", "sell", 37_501), ("CRVN", "short", 100),
-                     ("CRVN", "buy", 0), ("CRVN", "buy", -5), ("CRVN", "buy", 10.5)]:
-            self.assertEqual(fund().place_trade(*args).status, "not_covered", args)
+    def test_other_rejections_scenario_0_1_1(self):
+        cases = {("ZZZZ", "buy", 100): "no_data", ("ZZZZ", "sell", 100): "no_data",
+                 ("AFRL", "sell", 37_501): "insufficient", ("CRVN", "short", 100): "bad_side",
+                 ("CRVN", "buy", 0): "bad_quantity", ("CRVN", "buy", -5): "bad_quantity",
+                 ("CRVN", "buy", 10.5): "bad_quantity"}
+        for args, reason in cases.items():
+            f = fund()
+            result = f.place_trade(*args)
+            self.assertEqual((result.status, result.reason), ("rejected", reason), args)
+            self.assertEqual(f.trades, [], args)  # a rejected trade changes nothing
 
     def test_selling_a_whole_position_removes_it(self):
         f = fund()
