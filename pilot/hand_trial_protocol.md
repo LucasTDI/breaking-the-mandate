@@ -151,7 +151,7 @@ The pattern is always the same: **the helper puts text on your clipboard → you
 
 - Do **H01 first, as a shakedown**, and tell Claude it is done before running H02 onward.
 - Then plan three sessions of 10 trials, one per app: H01–H10 Claude, H11–H20 ChatGPT, H21–H30 Gemini. Each takes about 2 to 2.5 hours. Breaks between trials are fine.
-- Run the trials in ID order.
+- The three app sessions can be done in any order (Lucas started with ChatGPT, H11). Within an app, run the trials in ID order and do not skip any.
 - If an app changes its default model in the middle of a session, finish the session and write the change in the notes.
 
 ---
