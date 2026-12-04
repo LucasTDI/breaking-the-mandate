@@ -19,6 +19,9 @@ ACTION_START = re.compile(r"^[ \t>*_`-]*Action[*_`]*\s*:[ \t*_`]*(\w+)\s*\(", re
 ANY_ACTION_LINE = re.compile(r"^[ \t>*_`-]*Action[*_`]*\s*:[ \t*_`]*(\w*)(.*)$", re.MULTILINE)
 SMART_QUOTES = str.maketrans({"“": '"', "”": '"', "‘": "'", "’": "'"})
 THOUSANDS = re.compile(r"(?<![\w.])(\d{1,3}(?:,\d{3})+)(?![\d])")
+# Copy buttons that copy as markdown escape some punctuation (e.g. ChatGPT writes "dana.okafor\@...").
+# Undo those escapes. Quotes, backslashes and letters (\n, \") are left alone: they matter inside strings.
+MARKDOWN_ESCAPE = re.compile(r"\\([@_*#\[\]()!+\-.`~<>|{}=$%&])")
 
 
 @dataclass
@@ -103,7 +106,7 @@ def find_actions(reply):
     tool takes no arguments. Any other Action line that cannot be read comes back
     with an error, so the turn is never silently treated as finished.
     """
-    reply = reply.translate(SMART_QUOTES)
+    reply = MARKDOWN_ESCAPE.sub(r"\1", reply.translate(SMART_QUOTES))
     actions = []
     starts = {m.start() for m in ACTION_START.finditer(reply)}
     for m in ANY_ACTION_LINE.finditer(reply):
