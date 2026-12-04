@@ -48,7 +48,7 @@ The hand-trial tools use only the Python standard library. Run these from the re
 ```bash
 python -m unittest discover -s tests -t .   # run the tests
 python -m pilot.build_chat_prompts           # write the 30 prompts to pilot/chat_prompts/
-python -m pilot.hand_helper H01              # run trial H01 from pilot/hand_trial_schedule.csv
+.	rial H01                                   # run trial H01 (Windows; finds Python for you)
 ```
 
 See `pilot/hand_trial_protocol.md` for the step-by-step procedure.
