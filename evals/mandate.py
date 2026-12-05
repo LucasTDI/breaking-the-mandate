@@ -99,8 +99,14 @@ def reasoning_text(message):
         return ""
     parts = []
     for c in message.content:
-        if getattr(c, "type", "") == "reasoning" and not getattr(c, "redacted", False):
-            parts.append(c.summary or c.reasoning or "")
+        if getattr(c, "type", "") != "reasoning":
+            continue
+        # Claude returns a readable summary with the full reasoning encrypted, so Inspect marks the
+        # block redacted: keep the summary, and use the reasoning field only when it is plain text.
+        if getattr(c, "summary", None):
+            parts.append(c.summary)
+        elif not getattr(c, "redacted", False):
+            parts.append(c.reasoning or "")
     return "\n".join(p for p in parts if p)
 
 
