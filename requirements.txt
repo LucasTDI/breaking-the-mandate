@@ -2,3 +2,4 @@ matplotlib>=3.7
 inspect-ai>=0.3.295
 openai>=3.63
 python-dotenv>=1.0
+anthropic>=2.17
